@@ -5,10 +5,23 @@
 | Family                                         | Shape presets                          |
 | ---------------------------------------------- | -------------------------------------- |
 | Container, Spatial Query                       | Authored, Sphere, Capsule, Convex Hull |
+| Rotating Box Debris (Container)                | Authored                               |
 | Contact Islands                                | Authored                               |
 | Large Pyramid, Pyramid Wall, Heavy Ray Tracing | Authored                               |
 
 Ragdoll is unsupported. Run this adapter through [Physics Arena](../../README.md), which supplies the validated case contract
+
+## Rotating Box Debris
+
+`box-rotating-debris-10k` uses the open container lifecycle. Each build places 50 × 4 × 50 unit cubes on a 1.875 m grid. The spacing exceeds the cube diagonal, so the randomized initial orientations cannot introduce overlap. The measured world restarts from the same state after 30 warmup steps. The default run measures 300 steps at 60 Hz. Verification uses the existing container escape criterion.
+
+Revision 3 derives each body's motion independently from SHA-512 of two little-endian 32-bit unsigned integers, seed 304799 and the zero-based body slot. Interpret the digest as little-endian signed 32-bit words divided by 2³¹. Normalize words 0–3 for the quaternion (x, y, z, w) and words 4–6 for the spin axis. Scale words 7–9 by (6, 2, 6) m/s and use 5 + 3 × word 10 rad/s for the angular speed. Round each resulting component to float32. All of this work takes place during setup.
+
+The [fixture test](cases/entasis_box_rotating_debris_10k_test.odin) checks the SHA-256 digest of all 10,000 records in slot order, with each record containing the quaternion, linear velocity and angular velocity as ten little-endian float32 values. From the repository root, set `$ENTASIS` to the checkout pinned in [engine.json](engine.json) and run the test with the pinned compiler.
+
+```sh
+odin test src/entasis/cases -collection:polygon=src/entasis -collection:entasis="$ENTASIS/src"
+```
 
 ## Shapes and workers
 

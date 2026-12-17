@@ -176,7 +176,7 @@
     },
     {
       "id": "entasis",
-      "supported_case_families": ["box_container_pile_10k", "box_contact_islands_10k", "spatial_query_trace", "large_pyramid_16206", "pyramid_wall_4095", "ray_tracing_heavy"],
+      "supported_case_families": ["box_container_pile_10k", "box_contact_islands_10k", "spatial_query_trace", "large_pyramid_16206", "pyramid_wall_4095", "ray_tracing_heavy", "box_rotating_debris_10k"],
       "display_name": "Entasis",
       "color": 12800077,
       "sets": ["default_release"],

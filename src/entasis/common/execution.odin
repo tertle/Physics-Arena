@@ -52,6 +52,8 @@ Axis :: enum u8
 Vector3 :: entasis.Vector3
 Quaternion :: entasis.Quaternion
 
+ROTATING_DEBRIS_ID :: "box_rotating_debris_10k"
+
 Geometry :: struct
 {
 	shape: Shape,
@@ -410,6 +412,14 @@ validate_execution :: proc(execution: ^Execution) -> Status
 	{
 	case .Container:
 		base_id = "box_container_pile_10k"
+		if e.case_id == ROTATING_DEBRIS_ID
+		{
+			if e.revision != 3 || e.preset != .Authored || e.dynamic_count != 10000
+			{
+				return .Invalid
+			}
+			base_id = ROTATING_DEBRIS_ID
+		}
 		base_semantic = "open_container_falling_pile"
 		c: ^Container = &e.container
 		half = c.half_extents

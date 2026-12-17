@@ -224,7 +224,8 @@ runtime_destroy :: proc(runtime: ^Runtime) -> Status
 	return .Ok
 }
 
-add_dynamic :: proc(runtime: ^Runtime, shape: Native_Shape, position: Vector3, sleep_mode: u8, ccd_mode: u8) -> Status
+add_dynamic :: proc(runtime: ^Runtime, shape: Native_Shape, position: Vector3, sleep_mode: u8, ccd_mode: u8,
+	velocity: entasis.Body_Velocity = {}) -> Status
 {
 	activity: entasis.Activity_Description = entasis.body_activity_default()
 	if sleep_mode == 0
@@ -233,7 +234,7 @@ add_dynamic :: proc(runtime: ^Runtime, shape: Native_Shape, position: Vector3, s
 	}
 	center: Vector3 = util.quaternion_transform(shape.center, shape.rotation)
 	description: entasis.Body_Description = entasis.body_dynamic(shape.handle, shape.inertia,
-		entasis.pose({position.x + center.x, position.y + center.y, position.z + center.z}, shape.rotation), {}, activity)
+		entasis.pose({position.x + center.x, position.y + center.y, position.z + center.z}, shape.rotation), velocity, activity)
 	description.collidable.continuity = entasis.ccd_discrete()
 	if ccd_mode == 1
 	{

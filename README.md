@@ -19,6 +19,7 @@ Run these examples from Command Prompt in the repository root. In PowerShell, pr
 
 ```text
 PhysicsArena.exe run box-container-pile-10k --engine box3d --repeats 1
+PhysicsArena.exe run box-rotating-debris-10k --engine entasis --thread-count 8 --repeats 1 --verify on --record-replay on
 PhysicsArena.exe run box-container-pile-10k --engine bepuphysics2 --engine joltphysics --max-thread-count 4 --repeats 3
 PhysicsArena.exe run box-container-pile-10k --engine box3d --thread-count 1 --repeats 1 --timestep-hz 120 --warmup-steps 0 --measured-steps 360 --solver box3d:substeps=2
 PhysicsArena.exe run box-container-pile-10k --engine box3d --thread-count 1 --repeats 1 --record-replay on
@@ -44,6 +45,7 @@ Current public case slugs:
 
 ```text
 box-container-pile-10k
+box-rotating-debris-10k
 box-contact-islands-10k
 spatial-query-trace
 ragdoll-stair-tumble
@@ -52,7 +54,9 @@ pyramid-wall-4095
 ray-tracing-heavy
 ```
 
-Container, Spatial Query and Ragdoll support Authored, Sphere, Capsule and Convex Hull. Append `-sphere`, `-capsule` or `-convex-hull` to select a variant. Contact Islands, Large Pyramid, Pyramid Wall and Heavy Ray Tracing support Authored only. The catalog has 16 selections
+Box Container Pile, Spatial Query and Ragdoll support Authored, Sphere, Capsule and Convex Hull. Append `-sphere`, `-capsule` or `-convex-hull` to select a variant. Rotating Box Debris, Contact Islands, Large Pyramid, Pyramid Wall and Heavy Ray Tracing support Authored only. The catalog has 17 selections
+
+Rotating Box Debris drops 10,000 one-metre cubes into an open container. Each cube starts with a seeded orientation, linear velocity and spin. The case exercises changing collision pairs and off-centre impacts. It supports one or eight threads with the [Entasis adapter](src/entasis/README.md#rotating-box-debris)
 
 Large Pyramid is a square stepped structure with projectiles. Pyramid Wall is a one-cube-deep triangular stack without projectiles. Heavy Ray Tracing measures native ray queries over a mixed primitive/mesh scene, with phase timings, capability outcomes and optional saved hit images. See [fixture and measurement details](SOURCES.md#pyramid-wall-and-heavy-ray-tracing)
 
@@ -99,7 +103,7 @@ Engine IDs in the default release set:
 box3d joltphysics bepuphysics2 rapier3d avian3d unity_physics physx34 nvidia_physx34 nvidia_physx5 unreal_chaos entasis
 ```
 
-Box3D supports all 16 selections. Entasis supports 12, excluding Ragdoll. The other nine engines support all families except Heavy Ray Tracing, including their supported shape variants, for 15 selections each. Default engine selection filters unsupported pairs, while an explicit unsupported request fails. [config/engines.json](config/engines.json) owns this support map
+Entasis supports all cases except Ragdoll (13 selections). Box3D supports all cases except Rotating Box Debris (16 selections). The remaining nine engines support 15 selections each, excluding Heavy Ray Tracing and Rotating Box Debris. Default engine selection filters unsupported pairs, while an explicit unsupported request fails. [config/engines.json](config/engines.json) owns this support map
 
 ## Generated files
 

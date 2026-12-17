@@ -1,6 +1,7 @@
 package cases
 
 import "polygon:common"
+import entasis "entasis:entasis"
 
 container_position :: proc(fixture: ^common.Container, index: u32) -> common.Vector3
 {
@@ -23,9 +24,15 @@ container_build :: proc(runtime: ^common.Runtime, execution: ^common.Execution) 
 	{
 		return status
 	}
+	debris := execution.case_id == common.ROTATING_DEBRIS_ID
 	for index: u32 = 0; index < execution.dynamic_count; index += 1
 	{
-		status = common.add_dynamic(runtime, shape, container_position(&execution.container, index), execution.sleep_mode, execution.ccd_mode)
+		velocity: entasis.Body_Velocity
+		if debris
+		{
+			shape.rotation, velocity = debris_motion(index)
+		}
+		status = common.add_dynamic(runtime, shape, container_position(&execution.container, index), execution.sleep_mode, execution.ccd_mode, velocity)
 		if status != .Ok
 		{
 			return status
